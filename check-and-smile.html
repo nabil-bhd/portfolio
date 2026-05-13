@@ -7,30 +7,31 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/x-icon" href="assets/favicon/light.svg" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/x-icon" href="assets/favicon/dark.svg" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#EAFF00">
 </head>
 <body>
      <!-- Header -->
-    <section id="header" class="highlighted-section">
+    <section id="header">
         <div id="header-row">
             <div><a alt="Nabil Benhadi logo" class="logo" href="index.html">
                 <svg width="32" height="32" fill="var(--fg-accent)" viewBox="0 0 36 36">
                     <path d="M14.4 7.2L14.4 24.3504L2.2248 0L14.4 0L14.4 7.2ZM21.6 7.2C21.6 3.2292 24.8292 0 28.8 0C32.7708 0 36 3.2292 36 7.2C36 11.1708 32.7708 14.4 28.8 14.4L21.6 14.4L21.6 7.2ZM0 11.6496L12.1752 36H0L0 11.6496ZM21.6 36L21.6 21.6H28.8C32.7708 21.6 36 24.8292 36 28.8C36 32.7708 32.7708 36 28.8 36L21.6 36Z"/>
                 </svg>
             </a></div>
-            <div id="menu">
+            <nav id="menu">
                 <div class="body-lg">
                     <a class="menu link" href="index.html#work">Work</a>
                 </div>
                 <div class="body-lg">
                     <a class="menu link" href="#contact">Contact</a>
                 </div>
-            </div>
+            </nav>
         </div>
     </section>
     
 
     <!-- Article Content -->
-    <section id="article">
+    <main id="article">
         <div id="article-heading-block">
             <div class="tag-row">
                 <span class="tag">Telenet</span>
@@ -39,7 +40,7 @@
                 <span class="tag">2024</span>
             </div>
             <h1 class="headline-lg">Regaining customers’ trust with Check & Smile</h1>
-            <img id="article-hero" src="assets/case-studies/check-and-smile/hero.png">
+            <img id="article-hero" src="assets/case-studies/check-and-smile/hero.png" alt="Check & Smile — product overview">
         </div>
 
         <div id="article-content">
@@ -119,7 +120,7 @@
                         <img src="assets/case-studies/check-and-smile/copy.png" alt="" class="inline-img">
                         <li>Users found were confused why the loading was taking so long, and <strong>thought something broke</strong>. We decided to fix this by having a determinate progress indicator for each check, and include more granular information of what is happening in the background.</li>
                         <img src="assets/case-studies/check-and-smile/loader-improvements.png" alt="" class="inline-img">
-                        <li>The feature felt pointless for users that didn't need to take any action. This led us to think about how we could emphasise <span style="font-style: italic;">why</span> their subscription was the perfect fit. Taking inspiration from Spotify Wrapped, we took to make strong statements backed by personalised data.</li>
+                        <li>The feature felt pointless for users that didn't need to take any action. This led us to think about how we could emphasise <span class="italic">why</span> their subscription was the perfect fit. Taking inspiration from Spotify Wrapped, we took to make strong statements backed by personalised data.</li>
                         <img src="assets/case-studies/check-and-smile/story.png" alt="" class="inline-img">
                     </ul>
             <hr>
@@ -227,19 +228,16 @@
         </div>
 
 
-    </section>
+    </main>
     
 
     <!-- Contact -->
-    <section id="contact" style="overflow:hidden;">
+    <footer id="contact">
         <h2 class="headline-sm">Contact</h2>
-        <p class="headline-lg">I'm always open to new opportunities. Feel free to reach out on <a class="external link" href=mailto:nabil.benhadi@gmail.com>nabil.benhadi@gmail.com</a></p>
-        <p class="headline-sm">Or, you can connect with me on <a class="external link" target="_blank" href="https://www.linkedin.com/in/nabil-bhd">LinkedIn</a> and <a class="external link" target="_blank" href="https://www.instagram.com/nabil.bhd">Instagram</a>.</p>
+        <p class="headline-lg">I'm always open to new opportunities. Feel free to reach out on <a class="external link" href="mailto:nabil.benhadi@gmail.com">nabil.benhadi@gmail.com</a></p>
+        <p class="headline-sm">Or, you can connect with me on <a class="external link" target="_blank" href="https://www.linkedin.com/in/nabil-bhd">LinkedIn</a>.</p>
         <p class="headline-sm">You can also go through my <a class="external link" target="_blank" href="files/nb_resume.pdf">resume</a>.</p>
-
-        <br />
-        
         <p class="body-md regular">© 2025 Nabil Benhadi — Based in Brussels, Belgium</p>
-    </section>
+    </footer>
 </body>
 </html>
