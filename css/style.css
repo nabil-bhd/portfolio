@@ -64,6 +64,7 @@
 	/* Dimensions */
 		/* Type */
 			:root{
+				--xxxxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
 				--xxxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
 				--xxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
 				--xxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
@@ -118,7 +119,12 @@
 			
 /* Typography */
 	/* Text sizes */
-		.display, .headline-lg{
+		.headline-xxlg{
+			line-height: 1.05;
+			font-kerning: auto;
+		}
+	
+		.display, .headline-lg, .headline-xlg{
 			line-height: 1.1;
 			font-kerning: auto;
 		}
@@ -137,6 +143,18 @@
 			letter-spacing: var(--letter-spacing-thighter);
 			font-weight: 400;
 		} 
+
+		.headline-xxlg{
+			font-size: var(--xxxxxxlg);
+			letter-spacing: var(--letter-spacing-thight);
+			font-weight: 400;
+		}
+
+		.headline-xlg{
+			font-size: var(--xxxxxlg);
+			letter-spacing: var(--letter-spacing-thight);
+			font-weight: 400;
+		}
 
 		.headline-lg{
 			font-size: var(--xxxxlg);
