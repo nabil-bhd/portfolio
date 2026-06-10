@@ -1,647 +1,406 @@
-/* Fonts */
+/* =========================================================================
+   Nabil Benhadi — single-page portfolio
+   Art-directed light theme: off-white canvas, black ink, volt-yellow circle.
+   Type: Serrif Compressed (serif display) + Aeonik Fono (mono meta).
+   ========================================================================= */
+
+/* Fonts ------------------------------------------------------------------ */
+/* Trial OTF files. Drop them into css/fonts/ with these exact names.
+   Until then, the stack falls back to the system serif / monospace. */
 	@font-face {
-	font-family: 'RNS Physis';
-	src: url(fonts/RNSPhysis-Black.woff2) format('woff2');
-	font-weight: 600;
-	}
-	@font-face {
-	font-family: 'RNS Physis';
-	src: url(fonts/RNSPhysis-Bold.woff2) format('woff2');
-	font-weight: 500;
-	}
-	@font-face {
-	font-family: 'RNS Physis';
-	src: url(fonts/RNSPhysis-Medium.woff2) format('woff2');
-	font-weight: 400;
-	}
-	@font-face {
-	font-family: 'RNS Physis';
-	src: url(fonts/RNSPhysis-Light.woff2) format('woff2');
-	font-weight: 300;
+		font-family: 'Serrif Compressed';
+		src: url(fonts/SerrifCompressed-TRIAL-Light.otf) format('opentype');
+		font-weight: 300;
+		font-style: normal;
+		font-display: swap;
 	}
 	@font-face {
-	font-family: 'RNS Physis';
-	src: url(fonts/RNSPhysis-Thin.woff2) format('woff2');
-	font-weight: 200;
+		font-family: 'Serrif Compressed';
+		src: url(fonts/SerrifCompressed-TRIAL-LightItalic.otf) format('opentype');
+		font-weight: 300;
+		font-style: italic;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Serrif Compressed';
+		src: url(fonts/SerrifCompressed-TRIAL-Regular.otf) format('opentype');
+		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Aeonik Fono';
+		src: url(fonts/AeonikFonoTRIAL-Regular.otf) format('opentype');
+		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
 	}
 
-/* CSS Reset */
-	html, body, b, u, i, center, h1, h2, h3, h4, h5, h6, p {
-		margin: 0;
-		padding: 0;
-		border: 0;
-		font-size: 100%;
-		font: inherit;
-		vertical-align: baseline;
+/* Reset ------------------------------------------------------------------ */
+	*, *::before, *::after { box-sizing: border-box; }
+	html, body, h1, h2, h3, p, ul, li, figure { margin: 0; padding: 0; }
+	ul { list-style: none; }
+	img, svg { display: block; }
+
+/* Tokens ----------------------------------------------------------------- */
+	:root {
+		/* Palette */
+		--bg:            #f7f7f7;
+		--ink:           #000;
+		--ink-muted:     rgba(0, 0, 0, 0.5);
+		--volt:          #f8ff2a;
+
+		/* Type families */
+		--serif: 'Serrif Compressed', 'Times New Roman', Georgia, serif;
+		--mono:  'Aeonik Fono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+		/* Fluid type scale (mockup px in comments) */
+		--t-hero:    clamp(2.375rem, 1.55rem + 3.2vw, 5.5rem); /* 38 → 88 */
+		--t-lede:    clamp(1.5rem, 1.05rem + 1.6vw, 2.5rem);   /* 40 */
+		--t-name:    clamp(1.5rem, 1.2rem + 1vw, 2rem);        /* 32 */
+		--t-title:   clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);/* 38 */
+		--t-link:    clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);/* 28 */
+		--t-meta:    0.75rem;                                  /* 12 */
+
+		/* Layout */
+		--content-max: 1440px;
+		--gap-section: clamp(3.5rem, 2rem + 5vw, 6rem);        /* 96 */
+		--pad-h:       clamp(2rem, -0.5rem + 8vw, 12.25rem);   /* 32 → 196 */
+		--pad-v:       clamp(2.5rem, 1rem + 5vw, 8rem);        /* 128 */
 	}
 
-/* Variables */
-	/* Colours */
-		/* Dark mode */
-			@media (prefers-color-scheme: dark){ :root{
-				--bg-default: black;
-				--bg-alt: #111;
-				--bg-accent: #001aff;
-				--bg-surface: rgba(255,255,255,0.08);
-				--fg-default: white;
-				--fg-subtle: rgba(255,255,255,0.64);
-				--fg-accent: #EAFF00;
-				--fg-border: rgba(255,255,255,0.12);
-			}}
-
-		/* Light mode */
-			@media (prefers-color-scheme: light){ :root{
-				--bg-default: white;
-				--bg-alt: #f7f7f7;
-				--bg-accent: #eaff00;
-				--bg-surface: rgba(0,0,0,0.04);
-				--fg-default: black;
-				--fg-subtle: rgba(0,0,0,0.64);
-				--fg-accent: #001aff;
-				--fg-border: rgba(0,0,0,0.08);
-			}}
-
-	/* Dimensions */
-		/* Type */
-			:root{
-				--xxxxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
-				--xxxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
-				--xxxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
-				--xxxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor) * var(--factor));
-				--xxxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor) * var(--factor));
-				--xxlg: calc(1rem * var(--factor) * var(--factor) * var(--factor));
-				--xlg: calc(1rem * var(--factor) * var(--factor));
-				--lg: calc(1rem * var(--factor));
-				--md: 1rem;
-				--sm: calc(1rem / var(--factor));
-				--xsm: calc(1rem / var(--factor) / var(--factor));
-				--xxsm: calc(1rem / var(--factor) / var(--factor) / var(--factor));
-				--letter-spacing-thighter: -.04em;
-				--letter-spacing-thight: -.02em;
-			}
-
-	/* Breakpoints */
-		/* Desktop */
-			@media (min-width:1101px){ :root{
-				--viewport-vpadding: 6rem;
-				--viewport-hpadding: 6rem;
-				--vgap: 4rem;
-				--factor: 1.25;
-				--radius: 1rem;
-			}}
-
-		/* Tablet */
-			@media (max-width:1100px){ :root{
-				--viewport-vpadding: 4rem;
-				--viewport-hpadding: 4rem;
-				--vgap: 3rem;
-				--factor: 1.2;
-				--radius: 1rem;
-			}}
-
-		/* Mobile */
-			@media (max-width:400px){ :root{
-				--viewport-vpadding: 3rem;
-				--viewport-hpadding: 1.5rem;
-				--vgap: 2rem;
-				--factor: 1.125;
-				--radius: .5rem;
-			}}
-
-		/* Small Mobile */
-			@media (max-width:320px){ :root{
-				--viewport-vpadding: 3rem;
-				--viewport-hpadding: 1rem;
-				--vgap: 2rem;
-				--factor: 1.125;
-				--radius: .5rem;
-			}}
-			
-/* Typography */
-	/* Text sizes */
-		.headline-xxlg{
-			line-height: 1.05;
-			font-kerning: auto;
-		}
-	
-		.display, .headline-lg, .headline-xlg{
-			line-height: 1.1;
-			font-kerning: auto;
-		}
-
-		.headline-md, .headline-sm{
-			line-height: 1.3;
-			font-kerning: auto;
-		}
-
-		.body-lg, .body-md, .body-sm{
-			line-height: 1.5;
-		}
-
-		.display{
-			font-size: var(--xxxxxlg);
-			letter-spacing: var(--letter-spacing-thighter);
-			font-weight: 400;
-		} 
-
-		.headline-xxlg{
-			font-size: var(--xxxxxxlg);
-			letter-spacing: var(--letter-spacing-thight);
-			font-weight: 400;
-		}
-
-		.headline-xlg{
-			font-size: var(--xxxxxlg);
-			letter-spacing: var(--letter-spacing-thight);
-			font-weight: 400;
-		}
-
-		.headline-lg{
-			font-size: var(--xxxxlg);
-			letter-spacing: var(--letter-spacing-thight);
-			font-weight: 400;
-		}
-
-		.headline-md{
-			font-size: var(--xxxlg);
-			letter-spacing: var(--letter-spacing-thight);
-			font-weight: 400;
-		}
-
-		.headline-sm{
-			font-size: var(--xxlg);
-			letter-spacing: var(--letter-spacing-thight);
-			font-weight: 400;
-		}
-
-		.body-xlg{
-			font-size: var(--xlg);
-		}
-
-		.body-lg{
-			font-size: var(--lg);
-		}
-
-		.body-md{
-			font-size: var(--md);
-		}
-
-		.body-sm{
-			font-size: var(--sm);
-		}
-
-	/* Text colors */
-		::selection{
-			background: var(--bg-accent);
-			color: var(--fg-default);
-		}
-		.subtle{
-			color:var(--fg-subtle);
-		}
-		.disabled{
-			color:var(--fg-subtle);
-		}
-
-	/* Text weights */
-		strong{
-			font-weight: 400;
-		}
-		.regular{
-			font-weight: 300;
-		}
-
-/* Style */
-	body{
-		background: var(--bg-default);
-		color: var(--fg-default);
-		font-family: "RNS Physis";
+/* Base ------------------------------------------------------------------- */
+	body {
+		background: var(--bg);
+		color: var(--ink);
+		font-family: var(--serif);
+		font-weight: 400;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
 		text-wrap: pretty;
 	}
 
-	a{
-		text-decoration: none;
-		color: var(--fg-default);
-		word-wrap: break-word;
+	a { color: inherit; text-decoration: none; }
+
+	::selection { background: var(--volt); color: var(--ink); }
+	/* On the availability block the text sits over the volt circle, so switch
+	   the highlight to the page bg. Space = descendants (where the text lives). */
+	.availability::selection,
+	.availability ::selection { background: var(--bg); color: var(--ink); }
+
+	em, .italic { font-style: italic; }
+
+/* Page shell ------------------------------------------------------------- */
+	.page {
+		padding: var(--pad-v) var(--pad-h);
+		display: flex;
+		justify-content: center;
+		/* Clip only the horizontal bleed of the volt circle (prevents a sideways
+		   scrollbar). Leave the vertical axis visible so the circle isn't cut
+		   with a hard edge that the overscroll rubberband would reveal. */
+		overflow-x: clip;
+		overflow-y: visible;
 	}
 
-	.play-pause{
-		min-height: 3rem;
-		min-width: 3rem;
-		font-size: var(--lg);
-		border-radius: 3rem;
-		outline: none;
-		border:none;
-		position: absolute; bottom:1rem; right:1rem;
+	/* Mobile-first: everything stacked in one column.
+	   Order: header → intro → rule → availability → rule → journey.
+	   Wider breakpoints re-grid the same DOM via grid-template-areas. */
+	.container {
+		width: 100%;
+		max-width: var(--content-max);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"header"
+			"intro"
+			"sepa"
+			"avail"
+			"sepb"
+			"journey"
+			"sepf"
+			"footer";
+		row-gap: var(--gap-section);
+		align-items: start;
+	}
+	.site-header  { grid-area: header; }
+	.intro        { grid-area: intro; }
+	.sep-a        { grid-area: sepa; }
+	.availability { grid-area: avail; }
+	.sep-b        { grid-area: sepb; }
+	.journey      { grid-area: journey; }
+	.sep-footer   { grid-area: sepf; }
+	.site-footer  { grid-area: footer; }
 
-		transition: scale .5s cubic-bezier(0.22, 1, 0.36, 1);
-	}
+/* Logo mark -------------------------------------------------------------- */
+	.logo { width: 32px; height: 32px; }
+	.logo svg { width: 75%; height: 80%; fill: var(--ink); }
 
-	.volt{
-		background-color: #EAFF00;
-		color:#000;
-	}
-	.volt .link, .volt .link:hover{
-		color: #000;
-	}
-	.volt svg{
-		fill:#000;
-	}
-	.volt ::selection{
-		background: white;
-		color: #000;
-	}
-
-
-/* Structure */
-	body > :is(section, main, footer):nth-child(2n+3){
-		background: var(--bg-alt);
-	}
-
-	body > :is(section, main, footer){
+/* Header ----------------------------------------------------------------- */
+	.site-header {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		padding: var(--viewport-vpadding) var(--viewport-hpadding);
-		gap: var(--vgap);
+		gap: clamp(1rem, 0.78rem + 0.88vw, 1.5rem); /* 16 → 24px */
 	}
-
-	body > :is(section, main, footer) > * {
-		width: 100%;
-		max-width: 1000px;
-	}
-
-
-/* Header */
-	#header{
-		padding-bottom:2rem;
-	}
-
-	#header-row{
-		width: 100%;
-		max-width: 1000px;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		align-content: center;
-		position: relative;
-		overflow: visible;
-	}
-
-	#menu{
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 32px;
-	}
-
-/* Companies */
-	.company-logos{
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 32px;
-		justify-content: space-evenly;
-		align-items: center;
-	}
-
-	@media (max-width:400px) {
-		.company-logos{
-			scale:.75;
-		}
-	}
-
-/* Components */
-	/* Articles */
-		.article{
-			display: flex;
-			flex-direction: row;
-			gap:8px;
-			padding:8px;
-			background:var(--bg-surface);
-			border-radius: var(--radius);
-			transition: scale .5s cubic-bezier(0.22, 1, 0.36, 1);
-		} 
-
-		.content{
-			flex: 50%;
-			display:flex;
-			flex-direction: column;
-			justify-content: center;
-			width: 60%;
-			gap: var(--xxlg);
-			padding: var(--xxxxlg);
-		}
-
-		.thumbnail{
-			background: var(--bg-surface);
-			object-fit: cover;
-			flex:40%;
-			min-width:0;
-			overflow: hidden;
-			border-radius: calc(var(--radius) - .5rem);
-		}
-
-		/* Desktop */
-			@media (min-width:801px){
-				.thumbnail{
-					aspect-ratio: 1;
-				}
-				.article:nth-child(odd){
-					flex-direction: row-reverse;
-				}
-			}
-
-		/* Mobile */
-			@media (max-width:800px){
-				.article{
-					flex-direction: column;
-					gap: .25rem;
-					padding: .25rem;
-				}
-				.thumbnail{
-					width:auto;
-					aspect-ratio: 1.618;
-					border-radius: calc(var(--radius) - .25rem);	
-				}
-				.content{
-					padding: var(--xxxlg);
-					width:auto;
-				}
-			}
-
-	.link {
-		display: inline-block;
-		width: fit-content;
-		text-decoration: none;
-		position: relative;
+	.site-header .name {
+		font-family: var(--serif);
+		font-size: var(--t-name);
 		font-weight: 400;
-		color: var(--fg-accent);
-		transition: scale .5s cubic-bezier(0.22, 1, 0.36, 1);
+		line-height: 1.25;
 	}
 
-	.link::after{
-		content:"\00a0→";
+/* Intro ------------------------------------------------------------------ */
+	.intro {
+		position: relative; /* needed for z-index to take effect */
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(2rem, 3vw, 4rem);
+		z-index: 1; /* sit above the volt circle bleed */
 	}
-	.menu::after{
-		content:"";
+	.hero {
+		font-family: var(--serif);
+		font-weight: 300;
+		font-size: var(--t-hero);
+		line-height: 1.04;
+		letter-spacing: -0.01em;
 	}
-	.external::after{
-		content: "\00a0↗";
+	.hero em { font-weight: 300; }
+
+	.lede {
+		font-family: var(--serif);
+		font-weight: 400;
+		font-size: var(--t-lede);
+		line-height: 1.4;
+		text-wrap: balance;
 	}
 
-	.logo{
-		display: block;
+	.availability {
+		position: relative;
+		min-width: 0;
+	}
+	.circle {
 		position: absolute;
-		padding: 2rem;
-		width: 2rem; height: /* Realignment */ 2rem; left:-2rem;top:-2rem; 
-		border-radius: 100%;
-		transition: scale .5s cubic-bezier(0.22, 1, 0.36, 1);
+		z-index: -2;
+		pointer-events: none;
+		background: var(--volt);
+		border-radius: 50%;
+		aspect-ratio: 1;
+		/* Mobile: fixed-size disc anchored to the block, bleeding hard off the
+		   right so only the left arc shows behind the availability content. */
+		width: 512px;
+		top: 50%;
+		left: 8rem; /* ≈128px in from the block's left edge */
+		right: auto;
+		transform: translateY(-50%);
 	}
-
-	.tag{
+	.avail-content {
+		position: relative;
+		z-index: 1;
 		display: flex;
-		align-items: center;
-		padding: 0 .5rem;
-		background-color: var(--bg-surface);
-		border-radius: 4px;
-		text-transform: uppercase;
-		font-size: 11px;
-		line-height: 11px;
-		letter-spacing: .04rem;
-		height:24px;
-	}
-
-	.tag-row{
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: .5rem;
-	}
-
-	/* Interactions */
-		/* Link */
-			.link:hover {
-				color: var(--fg-accent);
-				text-decoration: underline;
-				text-underline-offset: .4rem;
-			}
-
-			.link:focus {
-				outline: none;
-				text-decoration: underline;
-				text-underline-offset: .4rem;
-			}
-
-			.link:active {
-				scale: .9;
-			}
-
-		/* Logo & Article */
-			.logo:hover, .article:hover{
-				scale: 1.1;
-				background-color: var(--bg-surface);
-			}
-
-			.article:focus, .logo:focus, .play-pause:focus{
-				outline: solid 2px var(--fg-accent);
-				scale:1.1;
-			}
-
-			.logo:active, .article:active, .play-pause:active{
-				scale:.95;
-			}
-
-			.volt:focus{
-				outline: solid 2px #000;
-			}
-
-/* About me page */
-
-	#namecard{
-		display: flex;
+		flex-direction: column;
 		gap: 2rem;
 	}
-
-	.namecard-description{
+	.avail-title {
 		display: flex;
 		flex-direction: column;
-		gap: .5rem;
-		margin-right: 2rem;
-
+		gap: 0.5rem;
 	}
 
-	.avatar{
-		border-radius: var(--radius);
-		object-fit: cover;
-		max-width: 50%;
-		aspect-ratio: 1;
-		position: sticky;
+/* Eyebrow / mono meta ---------------------------------------------------- */
+	.eyebrow {
+		font-family: var(--mono);
+		font-size: var(--t-meta);
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
+	.avail-title .title {
+		font-family: var(--serif);
+		font-size: var(--t-title);
+		font-weight: 400;
+		line-height: 1.26;
+		letter-spacing: -0.01em;
 	}
 
-	.occupation{
+/* Block link (animated solid underline on hover) ------------------------- */
+	.link-list {
 		display: flex;
 		flex-direction: column;
+		align-items: flex-start;
 		gap: 1rem;
 	}
+	.block-link {
+		position: relative; /* anchors the out-of-flow arrow */
+		display: inline-block; /* inline-block (not flex) so the native underline renders */
+		font-family: var(--serif);
+		font-size: var(--t-link);
+		font-weight: 400;
+		line-height: 1.3;
+		/* Underline is always present but transparent; it fades in on hover
+		   (no offset translation — the underline stays at a fixed offset) */
+		text-decoration: underline solid transparent;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 0.1em;
+		transition:
+			text-decoration-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.block-link::after {
+		content: "\2197"; /* ↗ */
+		/* absolutely positioned → out of flow, so the underline skips it */
+		position: absolute;
+		left: 100%;
+		top: 0.1em;
+		margin-left: 0.3em;
+		font-size: 0.64em;
+	}
+	.block-link:hover,
+	.block-link:focus-visible {
+		text-decoration-color: currentColor;
+	}
+	.block-link:focus-visible { outline: none; }
+	.block-link:active { transform: scale(0.92); }
 
-	.gallery{
+/* Separator -------------------------------------------------------------- */
+	.separator {
+		width: 100%;
+		max-width: 8rem; /* short rule on mobile; widened at larger breakpoints */
+		height: 0;
+		margin: 0; /* clear the UA hr margin-inline:auto that centred the rule */
+		border: 0;
+		border-top: .5px dashed var(--ink);
+		justify-self: start;
+	}
+	/* The journey → footer rule always spans the full content width */
+	.sep-footer { max-width: none; }
+
+/* Journey ---------------------------------------------------------------- */
+	.journey { display: flex; flex-direction: column; gap: 2rem; }
+	.section-title {
+		font-family: var(--serif);
+		font-size: var(--t-title);
+		font-weight: 400;
+		line-height: 1.26;
+		letter-spacing: -0.01em;
+	}
+	.journey-items {
+		display: grid;
+		/* Flows 3 → 2 → 1 columns on its own as available width shrinks. */
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		gap: clamp(2rem, 3vw, 3rem) 2rem;
+		justify-content: start;
+	}
+	.item {
 		display: flex;
-		flex-direction: row;
-		gap: 2rem;
-		padding: 2rem 0;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem; /* 8px between the link and the meta group */
+	}
+	.meta-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem; /* 4px between the two meta lines */
+	}
+	.item .meta {
+		font-family: var(--mono);
+		font-size: var(--t-meta);
+		letter-spacing: 0.02em;
+		line-height: 1.4;
+		color: var(--ink);
+		text-wrap: balance;
+	}
+	.item .meta.secondary { color: var(--ink-muted); }
+	/* Shrink the bullet separators without changing the meta text size */
+	.item .meta .sep,
+	.item .meta .dot { padding: 0 .3rem; font-size: 0.7em; opacity: .5; }
+
+/* Footer (a normal section on the page canvas) --------------------------- */
+	.site-footer {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem; /* 16px between the logo and the text block */
+	}
+	.site-footer .logo svg { fill: var(--ink-muted); }
+	.footer-text {
+		font-family: var(--mono);
+		font-size: var(--t-meta);
+		line-height: 1.67;
+		letter-spacing: 0.02em;
+		color: var(--ink-muted);
+	}
+	.footer-text p { margin: 0; }
+
+/* Responsive ============================================================= */
+/* Three layout regimes, all from the same DOM:
+   C  < 640px   stacked         intro · rule · availability · rule · journey
+   B  ≥ 640px   foldable/tablet intro full, then [ journey | availability ]
+   A  ≥ 1160px  desktop         [ intro | availability ], then journey full   */
+
+	/* Regime B — intro spans full width; journey and availability share a row */
+	@media (min-width: 640px) {
+		.container {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-areas:
+				"header  header"
+				"intro   intro"
+				"sepa    sepa"
+				"journey avail"
+				"sepf    sepf"
+				"footer  footer";
+			column-gap: clamp(2rem, 10vw, 11rem);
+		}
+		.sep-b { display: none; } /* single divider, after the intro */
+		/* rule stays at the mobile length here: the circle bleeds far left at
+		   the narrow end of this regime, so a longer rule would run under it */
+
+		/* Disc sits behind the availability block, anchored by its LEFT edge so
+		   the content keeps a constant ~160px of breathing room on the left.
+		   Vertically centred on the block; bleeds off to the right. */
+		.circle {
+			width: clamp(40rem, 70vw, 52rem);
+			top: 50%;
+			/* Ramp the left bleed: -6rem at the 640px floor → -10rem by ~1300px.
+			   (Regime A inherits this and is floored at -10rem.) */
+			left: clamp(-10rem, -2.12rem - 9.7vw, -6rem);
+			right: auto;
+			transform: translateY(-50%);
+		}
+
+		.lede {
+			/* Shorten the intro lede at wider widths, so it doesn't compete as much
+			   with the journey and availability for attention. */
+			max-width: 38ch;
+		}
 	}
 
-	.gallery-img{
-		width: 50%;
-		height: 560px;
-		object-fit:cover;
-		border-radius: var(--radius);
-		background-color: var(--bg-surface);
-	}
-
-	@media (max-width:1100px) {
-		#namecard {
-			flex-direction: column-reverse;
-			gap:var(--vgap)
+	/* Regime A — intro and availability side by side; journey spans full width */
+	@media (min-width: 1300px) {
+		.container {
+			grid-template-columns: minmax(0, 1fr) minmax(16rem, 27rem);
+			grid-template-areas:
+				"header  header"
+				"intro   avail"
+				"sepb    sepb"
+				"journey journey"
+				"sepf    sepf"
+				"footer  footer";
+			column-gap: clamp(2rem, 10vw, 9rem);
 		}
+		.sep-a { display: none; } /* single divider, below the intro/availability row */
+		.sep-b { display: block; }
+		.sep-b { max-width: 22rem; } /* short, and clear of the circle's left edge */
+		.journey-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* fixed 3×2 */
 
-		.avatar{
-			max-width: 100%;
-			position: relative;
-			width: auto;
-			aspect-ratio: 1.618;
-			left: auto; right: auto;
-		}
-
-		.gallery{
-			flex-direction: column;
-		}
-
-		.gallery-img{
-			width: 100%;
-			aspect-ratio: 1.618;
-			height: auto;
+		.circle {
+			width: clamp(48rem, 56vw, 66rem); /* left edge / vertical centre inherited from regime B */
 		}
 	}
 
-
-/* Article page */ 
-
-	#article-hero{
-		aspect-ratio: 1.618;
-		object-fit: cover;
-		border-radius: var(--radius);
-	}
-
-
-	/* Article Content */ 	
-		
-		#article-content{
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap:0;
-		}
-
-		#article-content img, #article-content video{
-			border-radius: var(--radius);
-			border: 1px solid var(--fg-border);
-		}
-
-		#article-content > h2, #article-content > h3, #article-content > h4, #article-content > p, #article-content > ul, #article-content > ol, #article-content > li, #article-content > table, #article-content > th, #article-content > td, #article-content > hr, .inline-img{
-			width: 100%;
-			max-width: 720px;
-		}
-
-		#article-heading-block{
-			display: flex;
-			flex-direction: column;
-			gap: var(--vgap);
-		}
-
-		ul, ol{
-			margin-block: 0;
-		}
-
-.break-img, .inline-img{
-			display: flex; flex-direction: column; position: relative;
-			width: 100%;
-			gap:1rem;
-			margin: calc(var(--vgap)/2) -20px var(--vgap) -20px;
-		}
-
-		#article-content > h2{
-			font-size: var(--xxlg);
-			line-height: 1.3;
-			font-weight: 500;
-			margin: 2rem 0 .5rem 0;
-		}
-
-		#article-content > h3{
-			font-size: var(--xlg);
-			line-height: 1.4;
-			margin: 2rem 0 .5rem 0;
-		}
-
-		#article-content > h4{
-			font-size: var(--lg);
-			line-height: 1.5;
-			margin: 1rem 0 .5rem 0;
-		}
-
-		#article-content > p{
-			font-size: var(--lg);
-			font-weight: 300;
-			line-height: 1.5;
-			margin: .5rem 0;
-		}
-
-		.note{
-			font-size: var(--xsm);
-			color: var(--fg-subtle);
-			position: relative;
-			bottom: calc(var(--vgap)*.75);
-			font-style: italic;
-			text-align: center;
-		}
-
-		li{
-			font-size: var(--lg);
-			font-weight: 300;
-			line-height: 1.5;
-			margin: .5rem 0;
-		}
-
-		hr{
-			border: .5px solid var(--fg-border);
-			margin: 2rem 0 1rem 0;
-		}
-
-		table, th, td{
-			font-weight: 300;
-			border: 1px solid var(--fg-border);
-			border-collapse: collapse;
-			border-spacing: 0;
-			margin: 2rem 0 1rem 0;
-		}
-		
-		td, th{
-			padding: .5rem;
-			text-align: left;
-		}
-
-/* Utilities */
-	#contact{
-		overflow: hidden;
-	}
-
-	.text-center{
-		text-align: center;
-	}
-
-	.italic{
-		font-style: italic;
-	}
-
-	.namecard-description > .body-lg{
-		margin-bottom: 1rem;
+	/* Regime B only — break the role/date meta line in two, dropping the bullet */
+	@media (min-width: 640px) and (max-width: 1299.98px) {
+		.item .meta .role,
+		.item .meta .dates { display: block; }
+		.item .meta .sep { display: none; }
 	}
