@@ -5,32 +5,38 @@
    ========================================================================= */
 
 /* Fonts ------------------------------------------------------------------ */
-/* Trial OTF files. Drop them into css/fonts/ with these exact names.
-   Until then, the stack falls back to the system serif / monospace. */
+/* Licensed .woff2 web fonts are preferred; the trial .otf files are kept as a
+   fallback until the web licenses land. Drop the licensed files into css/fonts/
+   using the .woff2 names below — the browser uses whichever loads first, so the
+   trial .otf lines can be deleted once the web fonts are in place. */
 	@font-face {
 		font-family: 'Serrif Compressed';
-		src: url(fonts/SerrifCompressed-TRIAL-Light.otf) format('opentype');
+		src: url(fonts/SerrifCompressed-Light.woff2) format('woff2'),
+		     url(fonts/SerrifCompressed-TRIAL-Light.otf) format('opentype');
 		font-weight: 300;
 		font-style: normal;
 		font-display: swap;
 	}
 	@font-face {
 		font-family: 'Serrif Compressed';
-		src: url(fonts/SerrifCompressed-TRIAL-LightItalic.otf) format('opentype');
+		src: url(fonts/SerrifCompressed-LightItalic.woff2) format('woff2'),
+		     url(fonts/SerrifCompressed-TRIAL-LightItalic.otf) format('opentype');
 		font-weight: 300;
 		font-style: italic;
 		font-display: swap;
 	}
 	@font-face {
 		font-family: 'Serrif Compressed';
-		src: url(fonts/SerrifCompressed-TRIAL-Regular.otf) format('opentype');
+		src: url(fonts/SerrifCompressed-Regular.woff2) format('woff2'),
+		     url(fonts/SerrifCompressed-TRIAL-Regular.otf) format('opentype');
 		font-weight: 400;
 		font-style: normal;
 		font-display: swap;
 	}
 	@font-face {
 		font-family: 'Aeonik Fono';
-		src: url(fonts/AeonikFonoTRIAL-Regular.otf) format('opentype');
+		src: url(fonts/AeonikFono-Regular.woff2) format('woff2'),
+		     url(fonts/AeonikFonoTRIAL-Regular.otf) format('opentype');
 		font-weight: 400;
 		font-style: normal;
 		font-display: swap;
@@ -45,7 +51,7 @@
 /* Tokens ----------------------------------------------------------------- */
 	:root {
 		/* Palette */
-		--bg:            #f7f7f7;
+		--bg:            #F0F0F0;
 		--ink:           #000;
 		--ink-muted:     rgba(0, 0, 0, 0.5);
 		--volt:          #f8ff2a;
