@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Plain HTML + CSS static site — no build step, no JavaScript framework, no package manager. Files are served as-is.
 
-**Deployment:** Deno Deploy via GitHub Actions (`.github/workflows/deno.yml`). Pushing to `main` triggers an automatic deploy using `deno/deployctl` with `file_server.ts` as the entrypoint.
+**Deployment:** GitHub Pages, serving the root of the `main` branch at https://nabilbenhadi.com (set by the `CNAME` file). Pushing to `main` publishes automatically. `.nojekyll` turns off GitHub's Jekyll processing so files are served as-is. (Deno Deploy Classic was used until it was sunset.)
 
 To preview locally, any static file server works:
 ```bash
