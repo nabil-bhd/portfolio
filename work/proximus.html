@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+    Project page (Figma Portfolio-v2, node 172-76385). All pages in work/ share
+    this structure. To add a project: copy a page to work/<project>.html, then change
+      1. <title> and meta description
+      2. the breadcrumb, title, roles, recognition lines (or remove them) and the Visit link
+      3. the gallery figures (one <figure class="p-media"> per image)
+      4. the previous / next links
+    and add the project's card to index.html.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proximus — Nabil Benhadi</title>
+    <meta name="description" content="Proximus: product design by Nabil Benhadi.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../css/style.css?v=75">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon/light.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon/dark.svg" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <div class="frame">
+    <main class="page">
+
+        <!-- Breadcrumb -->
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a class="crumbs-logo" href="../" aria-label="Home"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M14.4 7.2L14.4 24.3504L2.2248 0L14.4 0L14.4 7.2ZM21.6 7.2C21.6 3.2292 24.8292 0 28.8 0C32.7708 0 36 3.2292 36 7.2C36 11.1708 32.7708 14.4 28.8 14.4L21.6 14.4L21.6 7.2ZM0 11.6496L12.1752 36H0L0 11.6496ZM21.6 36L21.6 21.6H28.8C32.7708 21.6 36 24.8292 36 28.8C36 32.7708 32.7708 36 28.8 36L21.6 36Z"/></svg></a>
+            <p><a href="../">Nabil Benhadi</a><span aria-hidden="true">/</span><a href="../#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Proximus</span></p>
+        </nav>
+
+        <!-- Title, roles + recognition, website -->
+        <section class="p-intro">
+            <h1>Proximus</h1>
+            <div class="p-roles">
+                <p>Product Design</p>
+            </div>
+            <a class="visit" href="https://www.proximus.be/en/id_personal/personal.html" target="_blank" rel="noopener" aria-label="Visit proximus.be">Visit <svg class="arrow-r arrow-ne" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </section>
+
+        <!-- Gallery: one card per image or video
+             <figure class="p-media"><img src="../assets/projects/proximus/01.jpg" alt="…" loading="lazy"></figure> -->
+        <div class="p-gallery">
+            <!-- TODO: real images; the project logo stands in for now -->
+            <figure class="p-media logo-media"><img src="../assets/work/proximus.svg" alt="Proximus logo" style="--w: 254"></figure>
+            <figure class="p-media placeholder"><span>image placeholder</span></figure>
+            <figure class="p-media placeholder"><span>image placeholder</span></figure>
+        </div>
+
+        <!-- Previous / next project -->
+        <nav class="p-navs" aria-label="More projects">
+            <a class="p-nav prev" href="axa.html" aria-label="Previous project: AXA"><svg class="arrow-r arrow-w" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>AXA</span></a>
+            <a class="p-nav next" href="logofolio.html" aria-label="Next project: Logofolio"><span>Logofolio</span><svg class="arrow-r" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </nav>
+
+        <div class="spacer" aria-hidden="true"></div>
+
+        <!-- Sign-off -->
+        <section class="end">
+            <p class="end-q">Think I can help? —</p>
+            <a class="end-cta" href="mailto:nabil.benhadi@gmail.com">Get in touch <svg class="arrow-r" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </section>
+        <footer class="legal">
+            <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M14.4 7.2L14.4 24.3504L2.2248 0L14.4 0L14.4 7.2ZM21.6 7.2C21.6 3.2292 24.8292 0 28.8 0C32.7708 0 36 3.2292 36 7.2C36 11.1708 32.7708 14.4 28.8 14.4L21.6 14.4L21.6 7.2ZM0 11.6496L12.1752 36H0L0 11.6496ZM21.6 36L21.6 21.6H28.8C32.7708 21.6 36 24.8292 36 28.8C36 32.7708 32.7708 36 28.8 36L21.6 36Z"/></svg>
+            <p>2026 Nabil Benhadi<br>Based in Brussels, Belgium<br>Built by me &lt;/&gt;</p>
+        </footer>
+
+    </main>
+    </div>
+    <script src="../js/touch.js?v=6"></script>
+</body>
+</html>

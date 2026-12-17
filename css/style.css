@@ -1,14 +1,14 @@
 /* =========================================================================
-   Nabil Benhadi — single-page portfolio
-   Art-directed light theme: off-white canvas, black ink, volt-yellow circle.
-   Type: Serrif Compressed (serif display) + Aeonik Fono (mono meta).
+   Nabil Benhadi — portfolio (v4: light cards, Figma 168-69678)
+   A 1600px-wide column of rounded cards on white. Sizes that come from the
+   design are written in cqw of the column (1600px wide = 100cqw, so
+   1cqw = 16px), which keeps every proportion as the window shrinks.
+   Type: Serrif Compressed (display), Fira Sans Condensed (text), Aeonik Fono (mono).
    ========================================================================= */
 
 /* Fonts ------------------------------------------------------------------ */
 /* Licensed .woff2 web fonts are preferred; the trial .otf files are kept as a
-   fallback until the web licenses land. Drop the licensed files into css/fonts/
-   using the .woff2 names below — the browser uses whichever loads first, so the
-   trial .otf lines can be deleted once the web fonts are in place. */
+   fallback until the web licenses land. The browser uses whichever loads first. */
 	@font-face {
 		font-family: 'Serrif Compressed';
 		src: url(fonts/SerrifCompressed-Light.woff2) format('woff2'),
@@ -21,7 +21,7 @@
 		font-family: 'Serrif Compressed';
 		src: url(fonts/SerrifCompressed-LightItalic.woff2) format('woff2'),
 		     url(fonts/SerrifCompressed-TRIAL-LightItalic.otf) format('opentype');
-		font-weight: 300;
+		font-weight: 300 400; /* also used where the design asks for Regular Italic */
 		font-style: italic;
 		font-display: swap;
 	}
@@ -29,7 +29,28 @@
 		font-family: 'Serrif Compressed';
 		src: url(fonts/SerrifCompressed-Regular.woff2) format('woff2'),
 		     url(fonts/SerrifCompressed-TRIAL-Regular.otf) format('opentype');
+		font-weight: 400 500;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Fira Sans Condensed'; /* SIL Open Font License */
+		src: url(fonts/FiraSansCondensed-400.woff2) format('woff2');
 		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Fira Sans Condensed';
+		src: url(fonts/FiraSansCondensed-500.woff2) format('woff2');
+		font-weight: 500;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Fira Sans Condensed';
+		src: url(fonts/FiraSansCondensed-700.woff2) format('woff2');
+		font-weight: 700;
 		font-style: normal;
 		font-display: swap;
 	}
@@ -46,367 +67,389 @@
 	*, *::before, *::after { box-sizing: border-box; }
 	html, body, h1, h2, h3, p, ul, li, figure { margin: 0; padding: 0; }
 	ul { list-style: none; }
-	img, svg { display: block; }
+	img, svg, video { display: block; }
+	button { font: inherit; color: inherit; }
 
 /* Tokens ----------------------------------------------------------------- */
 	:root {
+		color-scheme: light; /* the design is light only for now */
+
 		/* Palette */
-		--bg:            #F0F0F0;
-		--ink:           #000;
-		--ink-muted:     rgba(0, 0, 0, 0.5);
-		--volt:          #f8ff2a;
+		--bg:        #fff;
+		--ink:       #141414;
+		--card:      #fcfcfc;
+		--card-line: rgba(0, 0, 0, 0.08);
+		--volt:      #f8ff2a;
 
 		/* Type families */
 		--serif: 'Serrif Compressed', 'Times New Roman', Georgia, serif;
+		--sans:  'Fira Sans Condensed', 'Helvetica Neue', Arial, sans-serif;
 		--mono:  'Aeonik Fono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-		/* Fluid type scale (mockup px in comments) */
-		--t-hero:    clamp(2.375rem, 1.55rem + 3.2vw, 5.5rem); /* 38 → 88 */
-		--t-lede:    clamp(1.5rem, 1.05rem + 1.6vw, 2.5rem);   /* 40 */
-		--t-name:    clamp(1.5rem, 1.2rem + 1vw, 2rem);        /* 32 */
-		--t-title:   clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);/* 38 */
-		--t-link:    clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);/* 28 */
-		--t-meta:    0.75rem;                                  /* 12 */
+		/* Type scale (design px at 1600 wide in comments) */
+		--t-hero:  clamp(2.5rem, 1.5rem + 3vw, 4rem);        /* 64 */
+		--t-big:   clamp(2rem, 1.5rem + 1.6vw, 3rem);        /* 48 */
+		--t-title: clamp(1.75rem, 1.4rem + 1vw, 2.375rem);   /* 38 */
+		--t-lead:  clamp(1.375rem, 1.2rem + 0.6vw, 2rem);    /* 32 */
+		--t-sub:   clamp(1.25rem, 1.1rem + 0.5vw, 1.75rem);  /* 28 */
+		--t-name:  1.5rem;                                   /* 24 */
+		--t-body:  clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* project description */
+		--t-text:  0.9375rem;                                /* 15 */
+		--t-meta:  0.75rem;                                  /* 12 */
 
-		/* Layout */
-		--content-max: 1440px;
-		--gap-section: clamp(3.5rem, 2rem + 5vw, 6rem);        /* 96 */
-		--pad-h:       clamp(2rem, -0.5rem + 8vw, 12.25rem);   /* 32 → 196 */
-		--pad-v:       clamp(2.5rem, 1rem + 5vw, 8rem);        /* 128 */
+		/* Layout: column width, the gap between blocks, block padding, card corners */
+		--col:    1600px;
+		--edge:   clamp(1rem, 3vw, 3rem);       /* page margin when the window is narrower than the column */
+		--gap:    max(1rem, 4cqw);              /* 64 */
+		--pad:    max(1.5rem, 4cqw);            /* 64 */
+		--corner: 1;                            /* radius factor: 1.3 with superellipse corners (below) */
+		--radius: calc(max(1.5rem, 3.85cqw) * var(--corner));       /* 61.5 */
+		--radius-volt: calc(max(1.25rem, 3cqw) * var(--corner));    /* 48 */
+	}
+
+	/* Smoother superellipse corners where the browser supports them. A
+	   superellipse reads smaller than a circle of the same radius, so radii
+	   are scaled up by 1.3 to look the same size. Other browsers keep the
+	   design's round corners at their original radius. */
+	@supports (corner-shape: superellipse(1.5)) {
+		:root { --corner: 1.3; }
+		*, *::before, *::after { corner-shape: superellipse(1.5); }
 	}
 
 /* Base ------------------------------------------------------------------- */
 	body {
 		background: var(--bg);
 		color: var(--ink);
-		font-family: var(--serif);
-		font-weight: 400;
+		font-family: var(--sans);
+		font-size: var(--t-text);
+		line-height: 1.2;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
-		text-wrap: pretty;
 	}
-
 	a { color: inherit; text-decoration: none; }
-
+	:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 	::selection { background: var(--volt); color: var(--ink); }
-	/* On the availability block the text sits over the volt circle, so switch
-	   the highlight to the page bg. Space = descendants (where the text lives). */
-	.availability::selection,
-	.availability ::selection { background: var(--bg); color: var(--ink); }
+	.serif { font-family: var(--serif); font-style: italic; }
 
-	em, .italic { font-style: italic; }
-
-/* Page shell ------------------------------------------------------------- */
+/* Page column ------------------------------------------------------------ */
+	/* The size container sits on the body's direct child so that cqw inside
+	   .page refers to the column's width. */
+	.frame { container-type: inline-size; width: min(var(--col), 100% - 2 * var(--edge)); margin-inline: auto; }
 	.page {
-		padding: var(--pad-v) var(--pad-h);
 		display: flex;
-		justify-content: center;
-		/* Clip only the horizontal bleed of the volt circle (prevents a sideways
-		   scrollbar). Leave the vertical axis visible so the circle isn't cut
-		   with a hard edge that the overscroll rubberband would reveal. */
-		overflow-x: clip;
-		overflow-y: visible;
+		flex-direction: column;
+		gap: var(--gap);
+		padding-block: var(--gap);
 	}
 
-	/* Mobile-first: everything stacked in one column.
-	   Order: header → intro → rule → availability → rule → journey.
-	   Wider breakpoints re-grid the same DOM via grid-template-areas. */
-	.container {
-		width: 100%;
-		max-width: var(--content-max);
+/* Cards ------------------------------------------------------------------ */
+	.card {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		background: var(--card);
+		border: 1px solid var(--card-line);
+		border-radius: var(--radius);
+	}
+	/* The screenshots carry the design's round corner (and its edge line) baked
+	   in: round their own corners a bit more so only the card's edge shows */
+	/* (registered so it is worked out on the card, not inside it, where cqw means the card's width) */
+	@property --shot-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+	.card { --shot-r: calc(var(--radius) * 1.25); }
+	.card img.shot { border-radius: var(--shot-r); }
+	/* Tile hover: the main asset (screenshot, or the logo in the gallery)
+	   grows; on project cards the details drift away from the screenshot,
+	   along the card's long axis: sideways on landscape (big) cards (--drift:
+	   right by default, left where the screenshot is on the right), down on
+	   portrait (small) ones */
+	.card img.shot, .logos img, .card-text { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+	.card:hover img.shot, .logos .card:hover img { transform: scale(1.1); }
+	.big .card:hover .card-text { transform: translateX(var(--drift, 0.75rem)); }
+	.small .card:hover .card-text { transform: translateY(0.75rem); }
+
+	/* Arrow used on the volt "Get in touch" blocks */
+	.arrow-r { width: 2.375rem; height: auto; flex: none; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+	a:hover .arrow-r, a:focus-visible .arrow-r { transform: translateX(0.5rem); }
+
+	/* Recognition line: Y Combinator / Product Hunt icons beside text */
+	.recog { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+	.recog img { width: 14px; height: 14px; flex: none; }
+	.recogs { display: flex; flex-direction: column; gap: 1rem; }
+
+	/* "View" bubble that replaces the cursor over cards and tiles (js/view.js).
+	   Fixed to the pointer; fades in over 0.2s while growing from 40% over 0.3s. */
+	.view-bubble { display: none; }
+	@media (hover: hover) and (pointer: fine) {
+		.has-view :is(.work .card, .logos .card), .has-view :is(.work .card, .logos .card) * { cursor: none; }
+		.view-bubble {
+			position: fixed;
+			top: -3rem;   /* centred on the pointer */
+			left: -3rem;
+			z-index: 20;
+			display: grid;
+			place-items: center;
+			width: 6rem;
+			height: 6rem;
+			border-radius: 50%;
+			corner-shape: round; /* a true circle, not the site's superellipse */
+			background: #1c1c1c;
+			color: #fff;
+			font-family: var(--serif);
+			font-style: italic;
+			font-size: 1.5rem;
+			letter-spacing: -0.01em;
+			pointer-events: none;
+			opacity: 0;
+			scale: 0.4;
+			transition: opacity 0.2s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s;
+		}
+		.view-bubble.is-on { opacity: 1; scale: 1; }
+		.view-bubble.on-dark { background: #fff; color: var(--ink); }
+	}
+
+/* Home: intro + availability --------------------------------------------- */
+	.top {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas:
-			"header"
-			"intro"
-			"sepa"
-			"avail"
-			"sepb"
-			"journey"
-			"sepf"
-			"footer";
-		row-gap: var(--gap-section);
-		align-items: start;
+		gap: var(--gap);
 	}
-	.site-header  { grid-area: header; }
-	.intro        { grid-area: intro; }
-	.sep-a        { grid-area: sepa; }
-	.availability { grid-area: avail; }
-	.sep-b        { grid-area: sepb; }
-	.journey      { grid-area: journey; }
-	.sep-footer   { grid-area: sepf; }
-	.site-footer  { grid-area: footer; }
-
-/* Logo mark -------------------------------------------------------------- */
-	.logo { width: 32px; height: 32px; }
-	.logo svg { width: 75%; height: 80%; fill: var(--ink); }
-
-/* Header ----------------------------------------------------------------- */
-	.site-header {
-		display: flex;
-		flex-direction: column;
-		gap: clamp(1rem, 0.78rem + 0.88vw, 1.5rem); /* 16 → 24px */
-	}
-	.site-header .name {
-		font-family: var(--serif);
-		font-size: var(--t-name);
-		font-weight: 400;
-		line-height: 1.25;
-	}
-
-/* Intro ------------------------------------------------------------------ */
 	.intro {
-		position: relative; /* needed for z-index to take effect */
-		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: clamp(2rem, 3vw, 4rem);
-		z-index: 1; /* sit above the volt circle bleed */
+		justify-content: space-between;
+		gap: 3rem;
+		padding: var(--pad);
 	}
-	.hero {
-		font-family: var(--serif);
-		font-weight: 300;
-		font-size: var(--t-hero);
-		line-height: 1.04;
-		letter-spacing: -0.01em;
-	}
-	.hero em { font-weight: 300; }
+	.me { display: flex; flex-direction: column; gap: 1.5rem; }
+	.me .logo { width: 32px; height: 32px; }
+	.me .name { font-size: var(--t-name); line-height: 40px; letter-spacing: -0.04em; }
+	.intro-copy { display: flex; flex-direction: column; gap: 4rem; }
+	.hero { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: var(--t-hero); line-height: 1.1; letter-spacing: -0.02em; }
+	.hero-sub { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: var(--t-sub); line-height: 1.15; }
+	.built { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+	.built img { width: 14px; height: 14px; }
+	.built b { font-weight: 500; }
 
-	.lede {
-		font-family: var(--serif);
-		font-weight: 400;
-		font-size: var(--t-lede);
-		line-height: 1.4;
-		text-wrap: balance;
-	}
-
-	.availability {
-		position: relative;
-		min-width: 0;
-	}
-	.circle {
-		position: absolute;
-		z-index: -2;
-		pointer-events: none;
+	.avail {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 3rem;
+		min-height: 20rem;
+		padding: var(--pad);
 		background: var(--volt);
-		border-radius: 50%;
-		aspect-ratio: 1;
-		/* Mobile: fixed-size disc anchored to the block, bleeding hard off the
-		   right so only the left arc shows behind the availability content. */
-		width: 512px;
-		top: 50%;
-		left: 8rem; /* ≈128px in from the block's left edge */
-		right: auto;
-		transform: translateY(-50%);
-	}
-	.avail-content {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-	}
-	.avail-title {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-/* Eyebrow / mono meta ---------------------------------------------------- */
-	.eyebrow {
-		font-family: var(--mono);
-		font-size: var(--t-meta);
-		font-weight: 400;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--ink);
-	}
-	.avail-title .title {
+		border-radius: var(--radius-volt);
 		font-family: var(--serif);
+		font-style: italic;
+	}
+	/* Hover (js/touch.js): a dark copy of the block, revealed by a growing circle */
+	.avail, .end-cta, .visit, .p-nav { position: relative; }
+	.ink-fill {
+		position: absolute;
+		inset: 0;
+		display: inherit;
+		flex-direction: inherit;
+		justify-content: inherit;
+		align-items: inherit;
+		gap: inherit;
+		padding: inherit;
+		border-radius: inherit;
+		background: var(--ink);
+		color: #fff;
+		pointer-events: none;
+		clip-path: circle(var(--r, 0px) at var(--cx, 50%) var(--y, 50%));
+		transition: clip-path 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+	}
+	.avail-status { font-size: var(--t-lead); line-height: 1.2; letter-spacing: -0.01em; }
+	.touch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: var(--t-big); line-height: 1.2; letter-spacing: -0.01em; }
+
+/* Home: client logo strip ------------------------------------------------ */
+	/* A slow, endless row: the list is in the page three times and slides by one copy */
+	/* Full window width: breaks out of the page column */
+	html { overflow-x: clip; }
+	.clients { overflow: hidden; padding-block: var(--pad); width: 100vw; margin-inline: calc(50% - 50vw); }
+	.clients-track { display: flex; width: max-content; animation: clients 48s linear infinite; }
+	.clients ul { display: flex; align-items: center; gap: 7rem; padding-right: 7rem; }
+	.clients img { height: calc(var(--h) * 1px); width: auto; }
+	/* Hover slows it to a stop (script in index.html) */
+	@keyframes clients { to { transform: translateX(calc(-100% / 3)); } } /* one copy of three */
+
+/* Home: section heads ---------------------------------------------------- */
+	.section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		padding-inline: var(--pad);
+		font-family: var(--serif);
+		font-style: italic;
 		font-size: var(--t-title);
-		font-weight: 400;
-		line-height: 1.26;
+		line-height: 48px;
 		letter-spacing: -0.01em;
 	}
+	.section-head h2 { font: inherit; padding-block: 4px; }
+	.section-head.spaced { padding-top: var(--pad); }
 
-/* Block link (animated solid underline on hover) ------------------------- */
-	.link-list {
+/* Home: selected work ---------------------------------------------------- */
+	.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+	.work .big { grid-column: 1 / -1; }
+
+	/* Positions inside a card come from the design, in cqw of the card */
+	.work .card { container-type: inline-size; height: 100%; }
+	.card-meta { display: flex; flex-direction: column; gap: 22px; }
+
+	/* Big cards: 1600 × 692, screenshot on one side, logo + meta on the other */
+	.big .card { aspect-ratio: 1600 / 692; }
+	.big img.shot { position: absolute; top: 0.09cqw; left: var(--shot-x); width: var(--shot-w); height: auto; }
+	.big .card-text { position: absolute; left: var(--text-x); top: var(--text-y); width: 17.6cqw; }
+	.big .card-logo { width: var(--logo-w); height: auto; margin-bottom: var(--logo-gap); }
+
+	/* Small cards: 490 × 605, screenshot on top, name + tags at the bottom */
+	.small .card { aspect-ratio: 490 / 605; }
+	.small img.shot { position: absolute; top: 0.3cqw; left: 0.3cqw; width: 99.4cqw; height: auto; }
+	.small .card-text {
+		position: absolute;
+		left: 11.4cqw;
+		right: 11.4cqw;
+		bottom: 9.8cqw;
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
+		justify-content: space-between;
 		gap: 1rem;
 	}
-	.block-link {
-		position: relative; /* anchors the out-of-flow arrow */
-		display: inline-block; /* inline-block (not flex) so the native underline renders */
-		font-family: var(--serif);
-		font-size: var(--t-link);
-		font-weight: 400;
-		line-height: 1.3;
-		/* Underline is always present but transparent; it fades in on hover
-		   (no offset translation — the underline stays at a fixed offset) */
-		text-decoration: underline solid transparent;
-		text-decoration-thickness: 1.5px;
-		text-underline-offset: 0.1em;
-		transition:
-			text-decoration-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-			transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.block-link::after {
-		content: "\2197"; /* ↗ */
-		/* absolutely positioned → out of flow, so the underline skips it */
-		position: absolute;
-		left: 100%;
-		top: 0.1em;
-		margin-left: 0.3em;
-		font-size: 0.64em;
-	}
-	.block-link:hover,
-	.block-link:focus-visible {
-		text-decoration-color: currentColor;
-	}
-	.block-link:focus-visible { outline: none; }
-	.block-link:active { transform: scale(0.92); }
+	.small .card-text b { font-weight: 700; }
+	.small .card-text span { text-align: right; }
+	.card.dark { background: #000; color: #fff; }
 
-/* Separator -------------------------------------------------------------- */
-	.separator {
-		width: 100%;
-		max-width: 8rem; /* short rule on mobile; widened at larger breakpoints */
-		height: 0;
-		margin: 0; /* clear the UA hr margin-inline:auto that centred the rule */
-		border: 0;
-		border-top: .5px dashed var(--ink);
-		justify-self: start;
-	}
-	/* The journey → footer rule always spans the full content width */
-	.sep-footer { max-width: none; }
+/* Home: logo grid -------------------------------------------------------- */
+	.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+	.logos .card { container-type: inline-size; aspect-ratio: 490 / 480; display: grid; place-items: center; }
+	.logos img { width: calc(var(--w) / 490 * 100cqw); height: auto; }
 
-/* Journey ---------------------------------------------------------------- */
-	.journey { display: flex; flex-direction: column; gap: 2rem; }
-	.section-title {
+/* Footer (all pages) ----------------------------------------------------- */
+	.end { display: grid; gap: var(--gap); }
+	.end-q { padding: var(--pad); font-family: var(--serif); font-style: italic; font-size: var(--t-big); line-height: 1.2; letter-spacing: -0.01em; }
+	.end-cta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: var(--pad);
+		background: var(--volt);
+		border-radius: var(--radius-volt);
 		font-family: var(--serif);
-		font-size: var(--t-title);
-		font-weight: 400;
-		line-height: 1.26;
+		font-style: italic;
+		font-size: var(--t-big);
+		line-height: 1.2;
 		letter-spacing: -0.01em;
 	}
-	.journey-items {
-		display: grid;
-		/* Flows 3 → 2 → 1 columns on its own as available width shrinks. */
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-		gap: clamp(2rem, 3vw, 3rem) 2rem;
-		justify-content: start;
+	.legal { display: flex; align-items: center; gap: 1.5rem; padding: var(--pad); }
+	.legal .logo { width: 48px; height: 48px; flex: none; }
+	.legal p { font-family: var(--mono); font-size: var(--t-meta); line-height: 20px; letter-spacing: 0.02em; padding-inline: 4px; }
+
+/* Project pages (Figma 172-76385) ---------------------------------------- */
+	/* Breadcrumb: logo, then Nabil Benhadi / Work / Project */
+	.crumbs { display: flex; align-items: center; gap: 2rem; padding-inline: var(--pad); }
+	.crumbs .logo { width: 32px; height: 32px; }
+	.crumbs p { display: flex; flex-wrap: wrap; gap: 8px; font-size: 1rem; line-height: 24px; letter-spacing: -0.04em; }
+	.crumbs p > span[aria-hidden] { color: rgba(20, 20, 20, 0.32); }
+	.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+	/* Title row: name | roles + recognition | volt Visit block (352 · 768 · 352) */
+	.p-intro { display: grid; gap: var(--gap); }
+	.p-intro h1, .p-roles > p:first-child, .visit, .p-nav span {
+		font-family: var(--serif);
+		font-style: italic;
+		font-weight: 400;
+		font-size: var(--t-big);
+		line-height: 1.2;
+		letter-spacing: -0.01em;
 	}
-	.item {
+	.p-intro h1 { padding: var(--pad); }
+	.p-roles { display: flex; flex-direction: column; gap: 2rem; padding: var(--pad); }
+	.p-roles .recog { font-weight: 400; }
+	.visit {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.5rem; /* 8px between the link and the meta group */
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 270px;
+		padding: var(--pad);
+		background: var(--volt);
+		border-radius: var(--radius-volt);
 	}
-	.meta-group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem; /* 4px between the two meta lines */
-	}
-	.item .meta {
-		font-family: var(--mono);
-		font-size: var(--t-meta);
-		letter-spacing: 0.02em;
-		line-height: 1.4;
-		color: var(--ink);
-		text-wrap: balance;
-	}
-	.item .meta.secondary { color: var(--ink-muted); }
-	/* Shrink the bullet separators without changing the meta text size */
-	.item .meta .sep,
-	.item .meta .dot { padding: 0 .3rem; font-size: 0.7em; opacity: .5; }
+	.arrow-ne { rotate: -45deg; }  /* ↗ (hover slides it along its own direction) */
+	/* Centre the ↗ on the "Visit" line rather than its bottom edge (the block
+	   aligns to the bottom); the tilted arrow reaches past its box, so it also
+	   sits a little in from the right, as in the design */
+	.visit .arrow-ne { margin: 0 0.36rem calc((1.2 * var(--t-big) - 2.375rem * 35 / 41) / 2) 0; }
+	.arrow-w { rotate: 180deg; }   /* ← */
 
-/* Footer (a normal section on the page canvas) --------------------------- */
-	.site-footer {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1rem; /* 16px between the logo and the text block */
-	}
-	.site-footer .logo svg { fill: var(--ink-muted); }
-	.footer-text {
-		font-family: var(--mono);
-		font-size: var(--t-meta);
-		line-height: 1.67;
-		letter-spacing: 0.02em;
-		color: var(--ink-muted);
-	}
-	.footer-text p { margin: 0; }
+	/* Gallery: one full-width card per image, at the image's own proportions
+	   (logo stand-ins and placeholders are 1600 × 692) */
+	.p-gallery { display: flex; flex-direction: column; gap: var(--gap); }
+	.p-media { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--card-line); background: var(--card); }
+	.p-media > img, .p-media > video { width: 100%; height: auto; }
+	.p-media.logo-media, .p-media.placeholder { aspect-ratio: 1600 / 692; }
+	/* Project without images yet: its logo, centred */
+	.p-media.logo-media { display: grid; place-items: center; container-type: inline-size; }
+	.p-media.logo-media img { width: calc(var(--w) / 1600 * 200cqw); height: auto; }
+	/* Logo pages: the logo at its home-tile size, scaled up to the 692px-tall card (--w is its width on the 490 × 480 tile) */
+	.p-media.logo-feature img { width: calc(var(--w) * 692 / 480 / 1600 * 100cqw); }
+	.p-media.placeholder { display: grid; place-items: center; font-family: var(--mono); font-size: var(--t-meta); text-transform: uppercase; letter-spacing: 0.08em; }
 
-/* Responsive ============================================================= */
-/* Three layout regimes, all from the same DOM:
-   C  < 640px   stacked         intro · rule · availability · rule · journey
-   B  ≥ 640px   foldable/tablet intro full, then [ journey | availability ]
-   A  ≥ 1160px  desktop         [ intro | availability ], then journey full   */
+	/* Previous / next: arrow + name, at the two ends of the row */
+	.p-navs { display: flex; justify-content: space-between; gap: var(--gap); }
+	.p-nav { display: flex; align-items: center; gap: 2rem; padding: var(--pad); border-radius: var(--radius); }
+	/* Hover: the same dark circle as "Get in touch" (js/touch.js) */
 
-	/* Regime B — intro spans full width; journey and availability share a row */
-	@media (min-width: 640px) {
-		.container {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			grid-template-areas:
-				"header  header"
-				"intro   intro"
-				"sepa    sepa"
-				"journey avail"
-				"sepf    sepf"
-				"footer  footer";
-			column-gap: clamp(2rem, 10vw, 11rem);
-		}
-		.sep-b { display: none; } /* single divider, after the intro */
-		/* rule stays at the mobile length here: the circle bleeds far left at
-		   the narrow end of this regime, so a longer rule would run under it */
+	.spacer { height: var(--gap); } /* an empty row, as in the design */
 
-		/* Disc sits behind the availability block, anchored by its LEFT edge so
-		   the content keeps a constant ~160px of breathing room on the left.
-		   Vertically centred on the block; bleeds off to the right. */
-		.circle {
-			width: clamp(40rem, 70vw, 52rem);
-			top: 50%;
-			/* Ramp the left bleed: -6rem at the 640px floor → -10rem by ~1300px.
-			   (Regime A inherits this and is floored at -10rem.) */
-			left: clamp(-10rem, -2.12rem - 9.7vw, -6rem);
-			right: auto;
-			transform: translateY(-50%);
-		}
-
-		.lede {
-			/* Shorten the intro lede at wider widths, so it doesn't compete as much
-			   with the journey and availability for attention. */
-			max-width: 38ch;
-		}
+/* Desktop ---------------------------------------------------------------- */
+	@media (min-width: 900px) {
+		.top { grid-template-columns: 906.67fr 629.33fr; }
+		.intro { min-height: 41.25cqw; } /* 660 */
+		/* Hover: the blocks grow 127px, 629 → 756 for the availability block
+		   (Figma 170-73415), away from the edge they're anchored to. The previous
+		   link grows to the right, the rest to the left; previous / next grow
+		   through their padding so their arrow and name stay put. */
+		.avail, .end-cta, .visit, .p-nav { transition: margin-left 0.75s cubic-bezier(0.12, 1, 0.08, 1), padding 0.75s cubic-bezier(0.12, 1, 0.08, 1); } /* steep start, flat end */
+		:is(.avail, .end-cta, .visit):is(:hover, :focus-visible) { margin-left: calc(-127 / 16 * 1cqw); }
+		.p-nav.prev:is(:hover, :focus-visible) { padding-right: calc(var(--pad) + 127 / 16 * 1cqw); }
+		.p-nav.next:is(:hover, :focus-visible) { padding-left: calc(var(--pad) + 127 / 16 * 1cqw); }
+		.end { grid-template-columns: 629.33fr 906.67fr; }
+		.p-intro { grid-template-columns: 352fr 768fr 352fr; }
 	}
 
-	/* Regime A — intro and availability side by side; journey spans full width */
-	@media (min-width: 1300px) {
-		.container {
-			grid-template-columns: minmax(0, 1fr) minmax(16rem, 27rem);
-			grid-template-areas:
-				"header  header"
-				"intro   avail"
-				"sepb    sepb"
-				"journey journey"
-				"sepf    sepf"
-				"footer  footer";
-			column-gap: clamp(2rem, 10vw, 9rem);
-		}
-		.sep-a { display: none; } /* single divider, below the intro/availability row */
-		.sep-b { display: block; }
-		.sep-b { max-width: 22rem; } /* short, and clear of the circle's left edge */
-		.journey-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* fixed 3×2 */
+/* Mobile ----------------------------------------------------------------- */
+	@media (max-width: 899.98px) {
+		.intro { padding-inline: 0.5rem; }
+		.intro-copy { gap: 2rem; }
+		.hero br { display: none; } /* let the headline wrap naturally */
+		.end-q { padding: 1rem 0.5rem 0; }
+		.legal { padding-inline: 0.5rem; }
+		.clients ul { gap: 3.5rem; padding-right: 3.5rem; }
+		.clients img { height: calc(var(--h) * 0.6px); }
+		.section-head { padding-inline: 0.5rem; }
 
-		.circle {
-			width: clamp(48rem, 56vw, 66rem); /* left edge / vertical centre inherited from regime B */
-		}
+		.work { grid-template-columns: 1fr; }
+		/* Big cards: screenshot on top, logo and meta below */
+		.big .card { aspect-ratio: auto; display: flex; flex-direction: column; }
+		.big img.shot { position: static; width: 100%; order: -1; }
+		.big .card-text { position: static; width: auto; padding: 1.5rem 1.75rem 2rem; }
+		.big .card-logo { width: 9rem; margin-bottom: 1.5rem; }
+
+		.logos { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+		.crumbs { padding-inline: 0.5rem; gap: 1rem; }
+		.p-intro { gap: 1rem; }
+		.p-intro h1 { padding: 1rem 0.5rem 0; }
+		.p-roles { padding: 0 0.5rem 1rem; gap: 1.25rem; }
+		.visit { min-height: 9rem; }
+		.p-gallery { gap: 0.75rem; }
+		.p-nav { padding: 1.5rem 0.5rem; gap: 1rem; }
 	}
 
-	/* Regime B only — break the role/date meta line in two, dropping the bullet */
-	@media (min-width: 640px) and (max-width: 1299.98px) {
-		.item .meta .role,
-		.item .meta .dates { display: block; }
-		.item .meta .sep { display: none; }
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after { transition: none !important; }
+		.clients-track { animation: none; }
+		.clients { overflow-x: auto; }
 	}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+    Project page (Figma Portfolio-v2, node 172-76385). All pages in work/ share
+    this structure. To add a project: copy a page to work/<project>.html, then change
+      1. <title> and meta description
+      2. the breadcrumb, title, roles, recognition lines (or remove them) and the Visit link
+      3. the gallery figures (one <figure class="p-media"> per image)
+      4. the previous / next links
+    and add the project's card to index.html.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancake — Nabil Benhadi</title>
+    <meta name="description" content="Pancake: product, logo, brand, and motion design by Nabil Benhadi.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../css/style.css?v=75">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon/light.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon/dark.svg" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+    <div class="frame">
+    <main class="page">
+
+        <!-- Breadcrumb -->
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a class="crumbs-logo" href="../" aria-label="Home"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M14.4 7.2L14.4 24.3504L2.2248 0L14.4 0L14.4 7.2ZM21.6 7.2C21.6 3.2292 24.8292 0 28.8 0C32.7708 0 36 3.2292 36 7.2C36 11.1708 32.7708 14.4 28.8 14.4L21.6 14.4L21.6 7.2ZM0 11.6496L12.1752 36H0L0 11.6496ZM21.6 36L21.6 21.6H28.8C32.7708 21.6 36 24.8292 36 28.8C36 32.7708 32.7708 36 28.8 36L21.6 36Z"/></svg></a>
+            <p><a href="../">Nabil Benhadi</a><span aria-hidden="true">/</span><a href="../#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Pancake</span></p>
+        </nav>
+
+        <!-- Title, roles + recognition, website -->
+        <section class="p-intro">
+            <h1>Pancake</h1>
+            <div class="p-roles">
+                <p>Product, Logo, Brand, and Motion Design</p>
+                <div class="recogs">
+                    <p class="recog"><img src="../assets/badges/y-combinator.svg" alt="Y" width="14" height="14">Combinator-backed</p>
+                    <p class="recog"><img src="../assets/badges/product-hunt.svg" alt="" width="14" height="14">#1 Product of the day</p>
+                </div>
+            </div>
+            <a class="visit" href="https://getpancake.ai/" target="_blank" rel="noopener" aria-label="Visit getpancake.ai">Visit <svg class="arrow-r arrow-ne" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </section>
+
+        <!-- Gallery: one card per image or video
+             <figure class="p-media"><img src="../assets/projects/pancake/01.jpg" alt="…" loading="lazy"></figure> -->
+        <div class="p-gallery">
+            <figure class="p-media"><video src="../assets/projects/pancake/hero.webm" poster="../assets/projects/pancake/hero-poster.jpg" width="1654" height="1162" autoplay muted loop playsinline preload="metadata" aria-label="Animated Pancake website hero: You run your company, we bring you customers"></video></figure>
+            <figure class="p-media"><video src="../assets/projects/pancake/footer.webm" poster="../assets/projects/pancake/footer-poster.jpg" width="1654" height="1470" autoplay muted loop playsinline preload="metadata" aria-label="Animated Pancake pricing section and footer"></video></figure>
+        </div>
+
+        <!-- Previous / next project -->
+        <nav class="p-navs" aria-label="More projects">
+            <a class="p-nav prev" href="matys.html" aria-label="Previous project: Matys"><svg class="arrow-r arrow-w" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Matys</span></a>
+            <a class="p-nav next" href="evnt.html" aria-label="Next project: evnt"><span>evnt</span><svg class="arrow-r" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </nav>
+
+        <div class="spacer" aria-hidden="true"></div>
+
+        <!-- Sign-off -->
+        <section class="end">
+            <p class="end-q">Think I can help? —</p>
+            <a class="end-cta" href="mailto:nabil.benhadi@gmail.com">Get in touch <svg class="arrow-r" viewBox="0 0 41 35" aria-hidden="true"><path d="M0 17.1225H38M15.6641 33.622C20.3506 26.4697 25.5755 22.9264 38 17.1225C27.3221 13.8726 22.8218 9.6326 15.6641 0.622" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </section>
+        <footer class="legal">
+            <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M14.4 7.2L14.4 24.3504L2.2248 0L14.4 0L14.4 7.2ZM21.6 7.2C21.6 3.2292 24.8292 0 28.8 0C32.7708 0 36 3.2292 36 7.2C36 11.1708 32.7708 14.4 28.8 14.4L21.6 14.4L21.6 7.2ZM0 11.6496L12.1752 36H0L0 11.6496ZM21.6 36L21.6 21.6H28.8C32.7708 21.6 36 24.8292 36 28.8C36 32.7708 32.7708 36 28.8 36L21.6 36Z"/></svg>
+            <p>2026 Nabil Benhadi<br>Based in Brussels, Belgium<br>Built by me &lt;/&gt;</p>
+        </footer>
+
+    </main>
+    </div>
+    <script>
+        // Respect "reduce motion": stop the looping videos and show their still frame.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0; v.load(); });
+        }
+    </script>
+    <script src="../js/touch.js?v=6"></script>
+</body>
+</html>
